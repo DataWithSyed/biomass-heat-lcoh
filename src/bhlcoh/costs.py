@@ -178,6 +178,11 @@ class CostInputs:
     biomass_eur_mwh: float = CARMEN_2025_GROSS["germany"] / (1 + CARMEN_VAT)
     electricity_price_mult: float = 1.0   # scales the real 2025-26 DE-LU day-ahead series
     electricity_adder_eur_mwh: float = 0.0  # assumption: grid fees/levies on top of DA price
+    # v0.2.0: sourced network charges / levies (Eurostat nrg_pc_205_c, DE, by consumption band);
+    # "none" keeps the v0.1 central case. See grid_charges.py.
+    grid_charges: str = "none"             # none | exempt_electrolyser | all
+    grid_levies: bool = False              # add non-VAT taxes/levies (upper bound, no reliefs netted)
+    grid_year: str = "2025"
     gas_eur_mwh_gcv: float = 44.1          # data: Eurostat DE I4 2026-S1 excl. taxes/levies
     co2_eur_t: float = DEHST_EUA_H1_2026   # data: DEHSt H1 2026 average auction price
     o2_price_eur_t: float = 0.0            # central: surplus O2 vented (no market assumed)

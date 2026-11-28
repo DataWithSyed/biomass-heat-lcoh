@@ -141,6 +141,33 @@ for hmw in (5.0, 10.0, 20.0, 50.0, 100.0):
 scale = pd.DataFrame(scale)
 scale.to_csv(RES / "scale_sweep.csv", index=False)
 
+# ---- 5b. electricity network charges and levies (v0.2.0; Eurostat nrg_pc_205_c, DE 2025) ----------
+GRID_SCEN = {
+    "DA only (v0.1 central)": dict(grid_charges="none", grid_levies=False),
+    "+ network, electrolyser exempt (EnWG 118(6))": dict(grid_charges="exempt_electrolyser", grid_levies=False),
+    "+ network on all electricity": dict(grid_charges="all", grid_levies=False),
+    "+ network + non-VAT levies (upper bound)": dict(grid_charges="all", grid_levies=True),
+}
+gc_rows = []
+for hmw, sname in ((10.0, "central"), (100.0, "integrated")):
+    chs = CH if hmw == 10.0 else build_chains(heat_mw=hmw)
+    for gname, kw in GRID_SCEN.items():
+        c = SCEN[sname].with_(**kw)
+        for cfg, ch in chs.items():
+            b = lcoh_breakdown(ch, c)
+            from bhlcoh.grid_charges import charges_per_mwh_heat
+            info = charges_per_mwh_heat(ch.electricity_mwh_per_mwh_heat, ch.electrolyser_mwh_per_mwh_heat,
+                                        ch.heat_mw, c.flh, "all")
+            gc_rows.append(dict(heat_mw=hmw, cost_scenario=sname, grid_scenario=gname, config=cfg,
+                                eurostat_band=info["band"], annual_el_mwh=info["annual_mwh"],
+                                electricity_mwh_per_mwh=ch.electricity_mwh_per_mwh_heat,
+                                electrolyser_mwh_per_mwh=ch.electrolyser_mwh_per_mwh_heat,
+                                network=b["electricity_network"], levies=b["electricity_levies"],
+                                lcoh=b["total"], breakeven_co2_eur_t=breakeven_co2_price(b["total"], c)))
+gcd = pd.DataFrame(gc_rows)
+gcd.to_csv(RES / "grid_charges.csv", index=False)
+print(gcd[gcd.heat_mw == 10.0].pivot(index="config", columns="grid_scenario", values="lcoh").round(1).to_string())
+
 # ---- 6. meta ----------------------------------------------------------------------------------------
 gas = C.eurostat_gas_series()
 meta = {
@@ -157,6 +184,7 @@ meta = {
     "attribution": [
         "Day-ahead prices (DE-LU): Energy-Charts.info (Fraunhofer ISE), CC BY 4.0; source SMARD.de",
         "Gas prices and HICP: Eurostat (nrg_pc_203, prc_hicp_aind), CC BY 4.0",
+        "Electricity price components (network costs, taxes/levies): Eurostat nrg_pc_205_c, CC BY 4.0",
     ],
 }
 (RES / "run_meta.json").write_text(json.dumps(meta, indent=2, default=float))
@@ -264,4 +292,21 @@ ax.set_xlabel("Process heat duty (MW)"); ax.set_ylabel("LCOH (EUR/MWh_heat)")
 ax.set_title("Economies of scale (solid: central, dashed: integrated site)", fontsize=9.5)
 ax.legend(fontsize=7); ax.grid(alpha=0.3)
 fig.tight_layout(); fig.savefig(FIG / "06_scale.png", dpi=140); plt.close()
+# network charges and levies
+fig, ax = plt.subplots(figsize=(10.5, 4.8))
+g10 = gcd[gcd.heat_mw == 10.0]
+names = list(GRID_SCEN)
+w = 0.2
+for j, gname in enumerate(names):
+    v = [g10[(g10.config == k) & (g10.grid_scenario == gname)].lcoh.iloc[0] for k in ORDER]
+    ax.bar(np.arange(len(ORDER)) + (j - 1.5) * w, v, w, label=gname,
+           color=["#1f5f8b", "#4c9a6a", "#e07b39", "#b03a2e"][j])
+ax.axhline(ng_lcoh(BASE)["total"], color="#8c3a22", ls="--", lw=1.3,
+           label=f"natural gas + EUA {BASE.co2_eur_t:.0f}: {ng_lcoh(BASE)['total']:.0f}")
+ax.set_xticks(np.arange(len(ORDER))); ax.set_xticklabels(lab, fontsize=7.5)
+ax.set_ylabel("LCOH (EUR 2025 / MWh process heat)")
+ax.set_title("Electricity network charges and levies (Eurostat nrg_pc_205_c, DE 2025, band by annual use), "
+             "10 MW central", fontsize=9)
+ax.legend(fontsize=7.2, loc="upper left"); ax.grid(axis="y", alpha=0.3)
+fig.tight_layout(); fig.savefig(FIG / "07_grid_charges.png", dpi=140); plt.close()
 print("done")

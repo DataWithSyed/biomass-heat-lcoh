@@ -83,6 +83,8 @@ Central 1100 EUR(2016)/kW (AEC midpoint) ≈ 1413 EUR(2025)/kW. Range 750 (AEC 2
 | Item | Value | Label | Source / licence |
 |---|---|---|---|
 | DE-LU day-ahead electricity | hourly, 2025-10-30 → 2026-10-30, mean 110.8 EUR/MWh | data | Energy-Charts.info (Fraunhofer ISE), CC BY 4.0; source Bundesnetzagentur / SMARD.de. Cached copy in `data/` |
+| Electricity price components, Germany, non-household, 2025, by consumption band: network costs (IG 30.0, IF 29.4, IE 37.5 EUR/MWh) and taxes/fees/levies excl. VAT (IG 25.8, incl. electricity tax 20.5) | v0.2.0 grid-charge scenarios | data | Eurostat `nrg_pc_205_c`, CC BY 4.0 (file in `data/sources/`) |
+| Network-charge exemption for electrolysers commissioned by Aug 2029 (20 years) | v0.2.0 "exempt" scenario | law | § 118(6) EnWG, gesetze-im-internet.de, read 2026-11-28 |
 | Natural gas, Germany, non-household band I4 (100,000–999,999 GJ/yr), **excl. taxes and levies** | 2026-S1 44.1 EUR/MWh (GCV); range 2019-S2 21.2 / 2022-S2 62.8 | data | Eurostat `nrg_pc_203`, CC BY 4.0 (file in `data/sources/`) |
 | Wood chips (forest, 35 % moisture), Germany, annual mean 2025 | 32.40 EUR/MWh gross incl. 7 % VAT → **30.28 net**; north 43.91 gross (41.04 net) | cited | C.A.R.M.E.N. e.V., *Marktpreise Hackschnitzel* (accessed 2026-11-07). Only individual figures are cited; the data set is not redistributed |
 | EU ETS allowance (EUA) | 76.02 EUR/t (German auctions, H1 2026 average) | cited | DEHSt, *German Auctioning of Emission Allowances*, quarterly reports Q1/Q2 2026 |

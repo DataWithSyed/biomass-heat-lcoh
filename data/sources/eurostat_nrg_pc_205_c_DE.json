@@ -1,0 +1,944 @@
+{
+ "dataset": "nrg_pc_205_c",
+ "title": "Electricity prices components for non-household consumers",
+ "eurostat_updated": "2026-10-16T11:00:00+0200",
+ "geo": "DE",
+ "currency": "EUR",
+ "unit": "EUR per kWh",
+ "source": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205_c?format=JSON&lang=EN&geo=DE",
+ "licence": "Eurostat, CC BY 4.0 (reuse policy: https://ec.europa.eu/eurostat/about-us/policies/copyright)",
+ "retrieved": "2026-11-28",
+ "band_labels": {
+  "TOT_KWH": "Consumption of kWh - all bands",
+  "MWH_LE149999": "Consumption 149 999 MWh or less - bandS IA-IF",
+  "MWH_LT20": "Consumption less than 20 MWh - band IA",
+  "MWH20-499": "Consumption from 20 MWh to 499 MWh - band IB",
+  "MWH500-1999": "Consumption from 500 MWh to 1 999 MWh - band IC",
+  "MWH2000-19999": "Consumption from 2 000 MWh to 19 999 MWh - band ID",
+  "MWH20000-69999": "Consumption from 20 000 MWh to 69 999 MWh - band IE",
+  "MWH70000-149999": "Consumption from 70 000 MWh to 149 999 MWh - band IF",
+  "MWH_GE150000": "Consumption 150 000 MWh or over - band IG"
+ },
+ "component_labels": {
+  "NRG_SUP": "Energy and supply",
+  "NETC": "Network costs",
+  "TAX_FEE_LEV_CHRG": "Taxes, fees, levies and charges",
+  "VAT": "Value added tax (VAT)",
+  "TAX_RNW": "Renewable taxes",
+  "TAX_CAP": "Capacity taxes",
+  "TAX_ENV": "Environmental taxes",
+  "TAX_NUC": "Nuclear taxes",
+  "OTH": "Other"
+ },
+ "values": {
+  "TOT_KWH": {
+   "2017": {
+    "NRG_SUP": null,
+    "NETC": null,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2018": {
+    "NRG_SUP": null,
+    "NETC": null,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2019": {
+    "NRG_SUP": 0.0317,
+    "NETC": 0.0327,
+    "TAX_FEE_LEV_CHRG": 0.1112,
+    "VAT": 0.028,
+    "TAX_RNW": 0.0544,
+    "TAX_CAP": 0.0053,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.003
+   },
+   "2020": {
+    "NRG_SUP": 0.0391,
+    "NETC": 0.0345,
+    "TAX_FEE_LEV_CHRG": 0.1133,
+    "VAT": 0.0277,
+    "TAX_RNW": 0.0566,
+    "TAX_CAP": 0.0056,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0028
+   },
+   "2021": {
+    "NRG_SUP": 0.0541,
+    "NETC": 0.032,
+    "TAX_FEE_LEV_CHRG": 0.1138,
+    "VAT": 0.0319,
+    "TAX_RNW": 0.0532,
+    "TAX_CAP": 0.0056,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0025
+   },
+   "2022": {
+    "NRG_SUP": 0.1298,
+    "NETC": 0.0349,
+    "TAX_FEE_LEV_CHRG": 0.0876,
+    "VAT": 0.0403,
+    "TAX_RNW": 0.0179,
+    "TAX_CAP": 0.0062,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0027
+   },
+   "2023": {
+    "NRG_SUP": 0.1381,
+    "NETC": 0.0421,
+    "TAX_FEE_LEV_CHRG": 0.076,
+    "VAT": 0.0409,
+    "TAX_RNW": 0.0036,
+    "TAX_CAP": 0.0083,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0027
+   },
+   "2024": {
+    "NRG_SUP": 0.1204,
+    "NETC": 0.0558,
+    "TAX_FEE_LEV_CHRG": 0.0729,
+    "VAT": 0.0398,
+    "TAX_RNW": 0.0019,
+    "TAX_CAP": 0.0079,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0028
+   },
+   "2025": {
+    "NRG_SUP": 0.1067,
+    "NETC": 0.0547,
+    "TAX_FEE_LEV_CHRG": 0.0766,
+    "VAT": 0.038,
+    "TAX_RNW": 0.0018,
+    "TAX_CAP": 0.0135,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0028
+   }
+  },
+  "MWH_LE149999": {
+   "2017": {
+    "NRG_SUP": null,
+    "NETC": null,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2018": {
+    "NRG_SUP": 0.0392,
+    "NETC": 0.0383,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2019": {
+    "NRG_SUP": null,
+    "NETC": null,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2020": {
+    "NRG_SUP": null,
+    "NETC": null,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2021": {
+    "NRG_SUP": null,
+    "NETC": null,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2022": {
+    "NRG_SUP": null,
+    "NETC": null,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2023": {
+    "NRG_SUP": null,
+    "NETC": null,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2024": {
+    "NRG_SUP": null,
+    "NETC": null,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2025": {
+    "NRG_SUP": null,
+    "NETC": null,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   }
+  },
+  "MWH_LT20": {
+   "2017": {
+    "NRG_SUP": 0.0468,
+    "NETC": 0.0742,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2018": {
+    "NRG_SUP": 0.0612,
+    "NETC": 0.0698,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2019": {
+    "NRG_SUP": 0.0525,
+    "NETC": 0.0682,
+    "TAX_FEE_LEV_CHRG": 0.1517,
+    "VAT": 0.0435,
+    "TAX_RNW": 0.0669,
+    "TAX_CAP": 0.0072,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0136
+   },
+   "2020": {
+    "NRG_SUP": 0.0651,
+    "NETC": 0.0706,
+    "TAX_FEE_LEV_CHRG": 0.1544,
+    "VAT": 0.0432,
+    "TAX_RNW": 0.0698,
+    "TAX_CAP": 0.0077,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0132
+   },
+   "2021": {
+    "NRG_SUP": 0.0707,
+    "NETC": 0.0715,
+    "TAX_FEE_LEV_CHRG": 0.1573,
+    "VAT": 0.0478,
+    "TAX_RNW": 0.0675,
+    "TAX_CAP": 0.0083,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0132
+   },
+   "2022": {
+    "NRG_SUP": 0.1226,
+    "NETC": 0.0775,
+    "TAX_FEE_LEV_CHRG": 0.1174,
+    "VAT": 0.0507,
+    "TAX_RNW": 0.0241,
+    "TAX_CAP": 0.0085,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": null,
+    "OTH": 0.0136
+   },
+   "2023": {
+    "NRG_SUP": 0.1871,
+    "NETC": 0.0911,
+    "TAX_FEE_LEV_CHRG": 0.1101,
+    "VAT": 0.0621,
+    "TAX_RNW": 0.0036,
+    "TAX_CAP": 0.01,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": null,
+    "OTH": 0.0139
+   },
+   "2024": {
+    "NRG_SUP": 0.1703,
+    "NETC": 0.1104,
+    "TAX_FEE_LEV_CHRG": 0.1132,
+    "VAT": 0.0629,
+    "TAX_RNW": 0.0028,
+    "TAX_CAP": 0.0127,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0143
+   },
+   "2025": {
+    "NRG_SUP": 0.1559,
+    "NETC": 0.1095,
+    "TAX_FEE_LEV_CHRG": 0.1238,
+    "VAT": 0.0621,
+    "TAX_RNW": 0.0028,
+    "TAX_CAP": 0.0236,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0148
+   }
+  },
+  "MWH20-499": {
+   "2017": {
+    "NRG_SUP": 0.042,
+    "NETC": 0.0557,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2018": {
+    "NRG_SUP": 0.0424,
+    "NETC": 0.0541,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2019": {
+    "NRG_SUP": 0.0347,
+    "NETC": 0.0524,
+    "TAX_FEE_LEV_CHRG": 0.1361,
+    "VAT": 0.0356,
+    "TAX_RNW": 0.0669,
+    "TAX_CAP": 0.0072,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0059
+   },
+   "2020": {
+    "NRG_SUP": 0.0455,
+    "NETC": 0.0549,
+    "TAX_FEE_LEV_CHRG": 0.1389,
+    "VAT": 0.0356,
+    "TAX_RNW": 0.0698,
+    "TAX_CAP": 0.0077,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0053
+   },
+   "2021": {
+    "NRG_SUP": 0.0517,
+    "NETC": 0.0542,
+    "TAX_FEE_LEV_CHRG": 0.141,
+    "VAT": 0.0394,
+    "TAX_RNW": 0.0675,
+    "TAX_CAP": 0.0083,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0053
+   },
+   "2022": {
+    "NRG_SUP": 0.1146,
+    "NETC": 0.0577,
+    "TAX_FEE_LEV_CHRG": 0.1008,
+    "VAT": 0.0436,
+    "TAX_RNW": 0.023,
+    "TAX_CAP": 0.0085,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": null,
+    "OTH": 0.0052
+   },
+   "2023": {
+    "NRG_SUP": 0.1446,
+    "NETC": 0.0679,
+    "TAX_FEE_LEV_CHRG": 0.0873,
+    "VAT": 0.0479,
+    "TAX_RNW": 0.0036,
+    "TAX_CAP": 0.01,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": null,
+    "OTH": 0.0053
+   },
+   "2024": {
+    "NRG_SUP": 0.144,
+    "NETC": 0.0867,
+    "TAX_FEE_LEV_CHRG": 0.0931,
+    "VAT": 0.0517,
+    "TAX_RNW": 0.0027,
+    "TAX_CAP": 0.0127,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0055
+   },
+   "2025": {
+    "NRG_SUP": 0.1245,
+    "NETC": 0.0864,
+    "TAX_FEE_LEV_CHRG": 0.1021,
+    "VAT": 0.05,
+    "TAX_RNW": 0.0028,
+    "TAX_CAP": 0.0233,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0055
+   }
+  },
+  "MWH500-1999": {
+   "2017": {
+    "NRG_SUP": 0.0376,
+    "NETC": 0.041,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2018": {
+    "NRG_SUP": 0.0386,
+    "NETC": 0.0394,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2019": {
+    "NRG_SUP": 0.0304,
+    "NETC": 0.0414,
+    "TAX_FEE_LEV_CHRG": 0.1271,
+    "VAT": 0.0317,
+    "TAX_RNW": 0.0666,
+    "TAX_CAP": 0.0069,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0014
+   },
+   "2020": {
+    "NRG_SUP": 0.0423,
+    "NETC": 0.0443,
+    "TAX_FEE_LEV_CHRG": 0.1314,
+    "VAT": 0.0322,
+    "TAX_RNW": 0.0695,
+    "TAX_CAP": 0.0075,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0017
+   },
+   "2021": {
+    "NRG_SUP": 0.0498,
+    "NETC": 0.0439,
+    "TAX_FEE_LEV_CHRG": 0.1331,
+    "VAT": 0.0362,
+    "TAX_RNW": 0.0668,
+    "TAX_CAP": 0.0079,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0017
+   },
+   "2022": {
+    "NRG_SUP": 0.1187,
+    "NETC": 0.0454,
+    "TAX_FEE_LEV_CHRG": 0.0932,
+    "VAT": 0.0411,
+    "TAX_RNW": 0.022,
+    "TAX_CAP": 0.008,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": null,
+    "OTH": 0.0016
+   },
+   "2023": {
+    "NRG_SUP": 0.1349,
+    "NETC": 0.0548,
+    "TAX_FEE_LEV_CHRG": 0.0784,
+    "VAT": 0.0428,
+    "TAX_RNW": 0.0036,
+    "TAX_CAP": 0.0098,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": null,
+    "OTH": 0.0017
+   },
+   "2024": {
+    "NRG_SUP": 0.129,
+    "NETC": 0.0704,
+    "TAX_FEE_LEV_CHRG": 0.0823,
+    "VAT": 0.045,
+    "TAX_RNW": 0.0027,
+    "TAX_CAP": 0.0123,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0018
+   },
+   "2025": {
+    "NRG_SUP": 0.1116,
+    "NETC": 0.0713,
+    "TAX_FEE_LEV_CHRG": 0.0905,
+    "VAT": 0.0436,
+    "TAX_RNW": 0.0028,
+    "TAX_CAP": 0.0219,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0017
+   }
+  },
+  "MWH2000-19999": {
+   "2017": {
+    "NRG_SUP": 0.0321,
+    "NETC": 0.0324,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2018": {
+    "NRG_SUP": 0.0358,
+    "NETC": 0.0292,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2019": {
+    "NRG_SUP": 0.031,
+    "NETC": 0.0313,
+    "TAX_FEE_LEV_CHRG": 0.1158,
+    "VAT": 0.0285,
+    "TAX_RNW": 0.0603,
+    "TAX_CAP": 0.0052,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0013
+   },
+   "2020": {
+    "NRG_SUP": 0.038,
+    "NETC": 0.0338,
+    "TAX_FEE_LEV_CHRG": 0.1193,
+    "VAT": 0.0283,
+    "TAX_RNW": 0.0634,
+    "TAX_CAP": 0.0057,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0014
+   },
+   "2021": {
+    "NRG_SUP": 0.0502,
+    "NETC": 0.031,
+    "TAX_FEE_LEV_CHRG": 0.1178,
+    "VAT": 0.0318,
+    "TAX_RNW": 0.0585,
+    "TAX_CAP": 0.0056,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0014
+   },
+   "2022": {
+    "NRG_SUP": 0.1262,
+    "NETC": 0.0319,
+    "TAX_FEE_LEV_CHRG": 0.0845,
+    "VAT": 0.0387,
+    "TAX_RNW": 0.018,
+    "TAX_CAP": 0.0058,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": null,
+    "OTH": 0.0015
+   },
+   "2023": {
+    "NRG_SUP": 0.1387,
+    "NETC": 0.0411,
+    "TAX_FEE_LEV_CHRG": 0.0743,
+    "VAT": 0.0405,
+    "TAX_RNW": 0.0036,
+    "TAX_CAP": 0.0081,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": null,
+    "OTH": 0.0016
+   },
+   "2024": {
+    "NRG_SUP": 0.1235,
+    "NETC": 0.0543,
+    "TAX_FEE_LEV_CHRG": 0.0739,
+    "VAT": 0.0402,
+    "TAX_RNW": 0.0024,
+    "TAX_CAP": 0.009,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0018
+   },
+   "2025": {
+    "NRG_SUP": 0.1052,
+    "NETC": 0.0554,
+    "TAX_FEE_LEV_CHRG": 0.0768,
+    "VAT": 0.0379,
+    "TAX_RNW": 0.0023,
+    "TAX_CAP": 0.0146,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0014
+   }
+  },
+  "MWH20000-69999": {
+   "2017": {
+    "NRG_SUP": 0.023,
+    "NETC": 0.0229,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2018": {
+    "NRG_SUP": 0.0332,
+    "NETC": 0.0184,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2019": {
+    "NRG_SUP": 0.0309,
+    "NETC": 0.0204,
+    "TAX_FEE_LEV_CHRG": 0.0966,
+    "VAT": 0.0236,
+    "TAX_RNW": 0.0475,
+    "TAX_CAP": 0.004,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.001
+   },
+   "2020": {
+    "NRG_SUP": 0.0322,
+    "NETC": 0.0244,
+    "TAX_FEE_LEV_CHRG": 0.1043,
+    "VAT": 0.0239,
+    "TAX_RNW": 0.0535,
+    "TAX_CAP": 0.005,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0014
+   },
+   "2021": {
+    "NRG_SUP": 0.0502,
+    "NETC": 0.0212,
+    "TAX_FEE_LEV_CHRG": 0.0995,
+    "VAT": 0.0273,
+    "TAX_RNW": 0.0459,
+    "TAX_CAP": 0.0047,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0011
+   },
+   "2022": {
+    "NRG_SUP": 0.1318,
+    "NETC": 0.0238,
+    "TAX_FEE_LEV_CHRG": 0.0795,
+    "VAT": 0.0375,
+    "TAX_RNW": 0.0142,
+    "TAX_CAP": 0.0057,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": null,
+    "OTH": 0.0016
+   },
+   "2023": {
+    "NRG_SUP": 0.1369,
+    "NETC": 0.0267,
+    "TAX_FEE_LEV_CHRG": 0.0703,
+    "VAT": 0.0373,
+    "TAX_RNW": 0.0036,
+    "TAX_CAP": 0.0074,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": null,
+    "OTH": 0.0015
+   },
+   "2024": {
+    "NRG_SUP": 0.1098,
+    "NETC": 0.0397,
+    "TAX_FEE_LEV_CHRG": 0.0645,
+    "VAT": 0.0342,
+    "TAX_RNW": 0.0018,
+    "TAX_CAP": 0.0066,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0014
+   },
+   "2025": {
+    "NRG_SUP": 0.0979,
+    "NETC": 0.0375,
+    "TAX_FEE_LEV_CHRG": 0.0654,
+    "VAT": 0.0321,
+    "TAX_RNW": 0.0017,
+    "TAX_CAP": 0.0097,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0014
+   }
+  },
+  "MWH70000-149999": {
+   "2017": {
+    "NRG_SUP": 0.0215,
+    "NETC": 0.0219,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2018": {
+    "NRG_SUP": 0.0306,
+    "NETC": 0.0173,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2019": {
+    "NRG_SUP": 0.0306,
+    "NETC": 0.0142,
+    "TAX_FEE_LEV_CHRG": 0.083,
+    "VAT": 0.0203,
+    "TAX_RNW": 0.038,
+    "TAX_CAP": 0.0034,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0008
+   },
+   "2020": {
+    "NRG_SUP": 0.0312,
+    "NETC": 0.0153,
+    "TAX_FEE_LEV_CHRG": 0.0965,
+    "VAT": 0.0211,
+    "TAX_RNW": 0.05,
+    "TAX_CAP": 0.0041,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0008
+   },
+   "2021": {
+    "NRG_SUP": 0.049,
+    "NETC": 0.0131,
+    "TAX_FEE_LEV_CHRG": 0.1032,
+    "VAT": 0.0264,
+    "TAX_RNW": 0.0516,
+    "TAX_CAP": 0.0041,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0006
+   },
+   "2022": {
+    "NRG_SUP": 0.1306,
+    "NETC": 0.0137,
+    "TAX_FEE_LEV_CHRG": 0.0807,
+    "VAT": 0.0359,
+    "TAX_RNW": 0.0188,
+    "TAX_CAP": 0.0046,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": null,
+    "OTH": 0.0009
+   },
+   "2023": {
+    "NRG_SUP": 0.1312,
+    "NETC": 0.0208,
+    "TAX_FEE_LEV_CHRG": 0.0672,
+    "VAT": 0.035,
+    "TAX_RNW": 0.0036,
+    "TAX_CAP": 0.0071,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": null,
+    "OTH": 0.001
+   },
+   "2024": {
+    "NRG_SUP": 0.1006,
+    "NETC": 0.0288,
+    "TAX_FEE_LEV_CHRG": 0.0559,
+    "VAT": 0.0296,
+    "TAX_RNW": 0.0009,
+    "TAX_CAP": 0.0036,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0013
+   },
+   "2025": {
+    "NRG_SUP": 0.099,
+    "NETC": 0.0294,
+    "TAX_FEE_LEV_CHRG": 0.0589,
+    "VAT": 0.0299,
+    "TAX_RNW": 0.001,
+    "TAX_CAP": 0.0065,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.001
+   }
+  },
+  "MWH_GE150000": {
+   "2017": {
+    "NRG_SUP": null,
+    "NETC": null,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2018": {
+    "NRG_SUP": null,
+    "NETC": null,
+    "TAX_FEE_LEV_CHRG": null,
+    "VAT": null,
+    "TAX_RNW": null,
+    "TAX_CAP": null,
+    "TAX_ENV": null,
+    "TAX_NUC": null,
+    "OTH": null
+   },
+   "2019": {
+    "NRG_SUP": 0.0236,
+    "NETC": 0.0112,
+    "TAX_FEE_LEV_CHRG": 0.0766,
+    "VAT": 0.0178,
+    "TAX_RNW": 0.0336,
+    "TAX_CAP": 0.0034,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0013
+   },
+   "2020": {
+    "NRG_SUP": 0.0293,
+    "NETC": 0.0072,
+    "TAX_FEE_LEV_CHRG": 0.0638,
+    "VAT": 0.0149,
+    "TAX_RNW": 0.0259,
+    "TAX_CAP": 0.0022,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0003
+   },
+   "2021": {
+    "NRG_SUP": 0.0633,
+    "NETC": 0.0099,
+    "TAX_FEE_LEV_CHRG": 0.0753,
+    "VAT": 0.0237,
+    "TAX_RNW": 0.0282,
+    "TAX_CAP": 0.0025,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0004
+   },
+   "2022": {
+    "NRG_SUP": 0.1576,
+    "NETC": 0.0129,
+    "TAX_FEE_LEV_CHRG": 0.0745,
+    "VAT": 0.0391,
+    "TAX_RNW": 0.0105,
+    "TAX_CAP": 0.0037,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": null,
+    "OTH": 0.0007
+   },
+   "2023": {
+    "NRG_SUP": 0.1229,
+    "NETC": 0.018,
+    "TAX_FEE_LEV_CHRG": 0.0642,
+    "VAT": 0.0327,
+    "TAX_RNW": 0.0036,
+    "TAX_CAP": 0.0067,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": null,
+    "OTH": 0.0007
+   },
+   "2024": {
+    "NRG_SUP": 0.0935,
+    "NETC": 0.0297,
+    "TAX_FEE_LEV_CHRG": 0.0511,
+    "VAT": 0.0278,
+    "TAX_RNW": 0.0003,
+    "TAX_CAP": 0.0017,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0008
+   },
+   "2025": {
+    "NRG_SUP": 0.0899,
+    "NETC": 0.03,
+    "TAX_FEE_LEV_CHRG": 0.0535,
+    "VAT": 0.0277,
+    "TAX_RNW": 0.0003,
+    "TAX_CAP": 0.0038,
+    "TAX_ENV": 0.0205,
+    "TAX_NUC": 0.0,
+    "OTH": 0.0013
+   }
+  }
+ }
+}

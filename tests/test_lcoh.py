@@ -194,3 +194,47 @@ def test_monte_carlo_reproducible_and_bounded(base, dfb):
     assert np.allclose(a.values, b.values)
     summ = mc_summary(a, ["steam_dfb"]).set_index("chain")
     assert summ.loc["steam_dfb", "p10"] <= summ.loc["steam_dfb", "p50"] <= summ.loc["steam_dfb", "p90"]
+
+
+# --- v0.2.0: electricity network charges and levies (Eurostat nrg_pc_205_c) ------------------
+def test_eurostat_bands_and_2025_components():
+    from bhlcoh.grid_charges import band_for, components
+    assert band_for(0) == "MWH_LT20" and band_for(19.9) == "MWH_LT20"
+    assert band_for(20_000) == "MWH20000-69999" and band_for(149_999) == "MWH70000-149999"
+    assert band_for(150_000) == "MWH_GE150000"
+    c = components(200_000, "2025")  # band IG, published 2025 values (EUR/kWh x 1000)
+    assert c["band"] == "IG"
+    assert c["network_eur_mwh"] == pytest.approx(30.0)
+    assert c["levies_non_vat_eur_mwh"] == pytest.approx(53.5 - 27.7)
+    assert c["electricity_tax_eur_mwh"] == pytest.approx(20.5)
+    with pytest.raises(ValueError):
+        band_for(-1)
+
+
+def test_grid_charges_modes_and_exemption():
+    from bhlcoh.grid_charges import charges_per_mwh_heat
+    kw = dict(el_mwh_per_mwh_heat=2.4, electrolyser_mwh_per_mwh_heat=2.35, heat_mw=10.0, flh=8000.0)
+    none = charges_per_mwh_heat(mode="none", **kw)
+    assert none["network"] == 0.0 and none["levies"] == 0.0 and none["band"] == "IG"
+    allc = charges_per_mwh_heat(mode="all", **kw)
+    assert allc["network"] == pytest.approx(2.4 * 30.0)
+    ex = charges_per_mwh_heat(mode="exempt_electrolyser", **kw)
+    assert ex["network"] == pytest.approx(0.05 * 30.0)  # only the non-electrolyser electricity
+    lev = charges_per_mwh_heat(mode="all", levies=True, **kw)
+    assert lev["levies"] == pytest.approx(2.4 * 25.8)
+    with pytest.raises(ValueError):
+        charges_per_mwh_heat(mode="bogus", **kw)
+    with pytest.raises(ValueError):
+        charges_per_mwh_heat(2.0, 2.5, 10.0, 8000.0, "all")
+
+
+def test_grid_charges_default_leaves_v01_lcoh_unchanged(base, dfb, oxy_full_flat):
+    b0 = lcoh_breakdown(oxy_full_flat, base)
+    assert b0["electricity_network"] == 0.0 and b0["electricity_levies"] == 0.0
+    # the flat oxy_full fixture has no electrolyser split, so "exempt" charges everything
+    b1 = lcoh_breakdown(oxy_full_flat, base.with_(grid_charges="all"))
+    el = oxy_full_flat.electricity_mwh_per_mwh_heat
+    assert b1["total"] - b0["total"] == pytest.approx(el * 30.0, rel=1e-9)
+    d0 = lcoh_breakdown(dfb, base)
+    d1 = lcoh_breakdown(dfb, base.with_(grid_charges="all"))
+    assert 0 < d1["total"] - d0["total"] < 1.0  # DFB uses little electricity

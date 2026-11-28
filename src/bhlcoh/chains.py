@@ -11,6 +11,7 @@ from biomass_heat import Plant
 from . import costs as C
 from .costs import CostInputs
 from .finance import annualise, replacement_annuity
+from .grid_charges import charges_per_mwh_heat
 
 LABELS = {
     "air": "Air gasification",
@@ -43,6 +44,7 @@ class ChainInputs:
     electricity_mwh_per_mwh_heat: float
     o2_vent_kg_per_mwh_heat: float
     strategy: str
+    electrolyser_mwh_per_mwh_heat: float = 0.0  # v0.2.0: share eligible for the EnWG 118(6) exemption
 
     def asdict(self) -> dict:
         return asdict(self)
@@ -60,13 +62,14 @@ def chain_inputs(config: str, mean_price: float, dispatch: Optional[Dict] = None
                     o2_storage_kg=0.0, electrolyser_flh_frac=0.0,
                     electricity_eur_per_mwh_heat=el * mean_price,
                     electricity_mwh_per_mwh_heat=el, o2_vent_kg_per_mwh_heat=0.0,
-                    strategy="flat")
+                    strategy="flat", electrolyser_mwh_per_mwh_heat=0.0)
     else:
         disp = {k: dispatch[k] for k in ("electrolyser_mw", "capacity_factor", "storage_h",
                                          "h2_storage_kg", "o2_storage_kg",
                                          "electrolyser_flh_frac", "electricity_eur_per_mwh_heat",
                                          "electricity_mwh_per_mwh_heat",
                                          "o2_vent_kg_per_mwh_heat", "strategy")}
+        disp["electrolyser_mwh_per_mwh_heat"] = float(dispatch.get("electrolyser_mwh_per_mwh_heat", 0.0))
     return ChainInputs(config=config, label=LABELS.get(config, config), heat_mw=heat_mw,
                        biomass_lhv_mw=dp["biomass_lhv_MW"],
                        biomass_mwh_per_mwh=dp["biomass_MWh_per_MWh"],
@@ -169,6 +172,10 @@ def lcoh_breakdown(ch: ChainInputs, c: CostInputs) -> Dict[str, float]:
     out["biomass"] = ch.biomass_mwh_per_mwh * c.biomass_eur_mwh
     out["electricity"] = ch.electricity_eur_per_mwh_heat * c.electricity_price_mult \
         + ch.electricity_mwh_per_mwh_heat * c.electricity_adder_eur_mwh
+    gc = charges_per_mwh_heat(ch.electricity_mwh_per_mwh_heat, ch.electrolyser_mwh_per_mwh_heat,
+                              ch.heat_mw, c.flh, c.grid_charges, c.grid_levies, c.grid_year)
+    out["electricity_network"] = gc["network"]
+    out["electricity_levies"] = gc["levies"]
     out["o2_revenue"] = -ch.o2_vent_kg_per_mwh_heat / 1e3 * c.o2_price_eur_t
     out["total"] = float(sum(out.values()))
     out["capex_total_meur"] = (cap_gas * (1 + C.THUNMAN_DEV_FRAC) + cap_meth * (1 + C.THUNMAN_DEV_FRAC)
@@ -187,6 +194,6 @@ def grouped(b: Dict[str, float]) -> Dict[str, float]:
         "CAPEX": sum(b[k] for k in CAPEX_KEYS),
         "O&M": sum(b[k] for k in OM_KEYS),
         "Biomass": b["biomass"],
-        "Electricity": b["electricity"],
+        "Electricity": b["electricity"] + b.get("electricity_network", 0.0) + b.get("electricity_levies", 0.0),
         "O2 sales": b["o2_revenue"],
     }

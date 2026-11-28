@@ -16,7 +16,7 @@ below is an **engineering assumption for screening**, not a measured or quoted v
 | L-A7 | Same gasification-island cost for air / O2 / DFB steam gasifiers | - | via `aux_project_mult`, `sf_process` | only cost study with real plant data available here |
 | L-A8 | Thunman O&M allocated by process-cost share (island 56 %, + methanation 90 %) | - | `personnel_mult` 0.5–1.0 | GoBiGas staffing (~28 FTE) is for a stand-alone plant |
 | L-A9 | "Integrated site" scenario | auxiliary/project costs ×0.5, personnel ×0.5 | MC range 0.5–1.0 | Thunman (2019, Sect. 3) notes that integration with existing infrastructure and shared staff cut costs; the 0.5 factor is my assumption |
-| L-A10 | Electricity cost | real DE-LU DA cost from the dispatch run, no grid fees or levies | price ×0.7–1.3, adder 0–30 EUR/MWh | network-charge exemptions for new electrolysers exist in Germany; other site charges vary |
+| L-A10 | Electricity cost | real DE-LU DA cost from the dispatch run, no grid fees or levies (consistent with the § 118(6) EnWG electrolyser exemption) | price ×0.7–1.3, adder 0–30 EUR/MWh; v0.2.0 sourced scenarios: Eurostat 2025 network costs with/without the exemption, plus non-VAT levies as an upper bound | the band is chosen from the chain's own annual electricity use (tool choice); reliefs/refunds are not netted out of the levy upper bound |
 | L-A11 | Non-electrolyser chains buy power flat | time-weighted mean DA price | as above | constant small load |
 | L-A12 | Biomass priced per MWh LHV of the plant-model feed | 30.28 EUR/MWh net | 24.1–41.0 | drying from 35 % to 15 % moisture uses process waste heat (dryer CAPEX included) |
 | L-A13 | Surplus electrolyser O2 | vented, 0 EUR/t | 0–70 EUR/t (Götz range) | needs a local buyer and logistics |

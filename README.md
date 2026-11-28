@@ -104,18 +104,61 @@ gas at 104–160 EUR/MWh.
 
 ![Scale](figures/06_scale.png)
 
+## Electricity network charges and levies (v0.2.0)
+
+The v0.1 central case prices electricity at the day-ahead price only, while the gas reference
+(Eurostat band I4 "excluding taxes and levies") already contains gas network costs. v0.2.0 adds
+**sourced** charges on top of the day-ahead cost: Eurostat `nrg_pc_205_c` (electricity price
+components for non-household consumers, Germany, **2025**), with the consumption band picked from
+each chain's annual electricity use (10 MW × 8000 h × MWh_el per MWh_heat). In 2025 band IG
+(≥ 150 GWh/yr) network costs were **30.0 EUR/MWh** and non-VAT taxes and levies **25.8 EUR/MWh**
+(20.5 of it the standard electricity tax).
+
+Scenarios (`CostInputs(grid_charges=..., grid_levies=...)`, results in `results/grid_charges.csv`):
+
+* **DA only**: the v0.1 central case (all v0.1 results are reproduced to the cent).
+* **+ network, electrolyser exempt**: under § 118(6) EnWG, electrolysers commissioned by August 2029
+  are freed from network access charges for 20 years (the re-injection condition does not apply to
+  water electrolysis). Only the ASU/compressor/blower electricity pays network costs.
+* **+ network on all electricity**: no exemption, e.g. commissioning after the window.
+* **+ network + non-VAT levies**: an **upper bound**. Eurostat's allowance fields for Germany are
+  zero, so reliefs and refunds (e.g. for electrolysis or manufacturing) are not netted out.
+
+| Chain (10 MW, central) | Band | DA only | + network, exempt | + network, all | + levies (upper bound) | Break-even CO2, DA only → network, all (EUR/t) |
+|---|---|---|---|---|---|---|
+| Steam gasification (DFB) | IC | 268.2 | 268.8 | 268.8 | 269.1 | 453 → 454 |
+| Oxyfuel, O2 from ASU | ID | 282.3 | 285.4 | 285.4 | 287.5 | 489 → 497 |
+| Air gasification | IC | 329.8 | 331.2 | 331.2 | 332.1 | 612 → 616 |
+| Oxyfuel, electrolyser O2, H2 blended | IF | 328.8 | 329.0 | 354.9 | 380.6 | 610 → 677 |
+| Oxyfuel + partial methanation | IG | 555.4 | 557.4 | 612.2 | 661.1 | 1197 → 1344 |
+| Oxyfuel + full methanation | IG | 575.3 | 576.6 | 647.8 | 710.2 | 1249 → 1436 |
+
+* **The ranking does not change**, and the gasification-only chains move by at most 3 EUR/MWh_heat:
+  they use 0.007–0.055 MWh_el per MWh_heat.
+* **The electrolyser chains' results depend on the § 118(6) exemption.** With it, full methanation
+  is almost unchanged (+1.3). Without it, it pays **+72.5 EUR/MWh_heat** (2.42 MWh_el × 30.0) and
+  the break-even CO2 price rises from 1,249 to 1,436 EUR/t. The upper bound adds another 62.4.
+* At **100 MW, integrated site**, DFB stays at 129–130 EUR/MWh (break-even 93–95 EUR/t across all
+  four scenarios), so the "near today's EUA price" finding holds whatever the electricity charges.
+* A flat EUR/MWh charge does not change the electrolyser dispatch or the LCOH-optimal sizing: the
+  electricity volume is set by the heat demand, so the charge adds the same cost to every hour.
+* Cross-check of the old tornado range: the assumed 0–30 EUR/MWh electricity adder matches 2025
+  band-IG network costs at its high end. It does not cover network costs plus levies (55.8).
+
+![Network charges and levies](figures/07_grid_charges.png)
+
 ## How to run
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/run_lcoh.py      # ~2.5 min (129 dispatch runs + 10k Monte Carlo draws)
-pytest -q                       # 19 tests
+pytest -q                       # 22 tests
 ```
 
 Outputs go to `results/`: `lcoh_results.csv` (3 scenarios × 6 chains),
 `lcoh_breakdown_central.csv`, `sizing_grid_O4.csv`, `tornado_gap_to_ng.csv`,
-`monte_carlo_summary.csv`, `scale_sweep.csv`, `run_meta.json`. Figures go to `figures/`.
+`monte_carlo_summary.csv`, `scale_sweep.csv`, `grid_charges.csv`, `run_meta.json`. Figures go to `figures/`.
 Library use:
 
 ```python
@@ -132,8 +175,10 @@ breakeven_co2_price(b["total"], c)      # EUR/t
 * My own engineering assumptions: [docs/assumptions.md](docs/assumptions.md) (L-A1…L-A18).
   The main ones: the **ASU CAPEX is an unsourced order-of-magnitude value** (it only affects
   `oxy_none`, by about 6.5 EUR/MWh). The **same GoBiGas-scaled gasification island is used for
-  air, oxygen and DFB gasifiers**. The "integrated site" ×0.5 factors are an assumption. No
-  grid fees are added to the day-ahead price. Surplus O2 is vented in the central case.
+  air, oxygen and DFB gasifiers**. The "integrated site" ×0.5 factors are an assumption. The
+  central case adds no grid fees to the day-ahead price, which matches the § 118(6) EnWG exemption
+  for the electrolyser; the sourced network-charge and levy scenarios are in the v0.2.0 section.
+  Surplus O2 is vented in the central case.
 * Plant-model (A1–A23) and dispatch (A-D1…) assumptions carry over.
 
 ## Limitations
@@ -160,15 +205,17 @@ src/bhlcoh/costs.py        cost and price inputs with sources, HICP escalation, 
 src/bhlcoh/chains.py       per-chain inputs (plant model + dispatch) and LCOH build-up
 src/bhlcoh/reference.py    natural-gas reference, break-even CO2 / gas price
 src/bhlcoh/dispatch.py     electricity cost via biomass-heat-electrolysis-dispatch
+src/bhlcoh/grid_charges.py network charges and levies (Eurostat nrg_pc_205_c, EnWG 118(6) exemption)
 src/bhlcoh/sensitivity.py  tornado and Monte Carlo
 scripts/run_lcoh.py        full study -> results/, figures/
-data/                      DE-LU day-ahead cache (CC BY 4.0), Eurostat extracts (CC BY 4.0)
+data/                      DE-LU day-ahead cache (CC BY 4.0), Eurostat extracts (gas, HICP, electricity components; CC BY 4.0)
 docs/                      cost basis, assumptions, CI example
 ```
 
 ## Licence and data
 
 Code: MIT, see [LICENSE](LICENSE). Day-ahead prices: Energy-Charts.info (Fraunhofer ISE),
-CC BY 4.0, source Bundesnetzagentur | SMARD.de. Gas prices and HICP: Eurostat, CC BY 4.0.
+CC BY 4.0, source Bundesnetzagentur | SMARD.de. Gas prices, electricity price components and HICP:
+Eurostat, CC BY 4.0. Network-charge exemption: § 118(6) EnWG (gesetze-im-internet.de).
 Wood-chip prices: individual figures cited from C.A.R.M.E.N. e.V. (not redistributed). EUA
 price: DEHSt auction reports.

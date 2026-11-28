@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "biomass-heat-lcoh"
-version = "0.1.0"
+version = "0.2.0"
 description = "Levelised cost of heat for biomass gasification process-heat chains vs natural gas + EU ETS: cited CAPEX/OPEX, break-even CO2 price, tornado and Monte Carlo."
 readme = "README.md"
 license = { text = "MIT" }

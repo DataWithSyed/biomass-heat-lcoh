@@ -19,6 +19,9 @@
     "biomass_eur_mwh": 30.280373831775698,
     "electricity_price_mult": 1.0,
     "electricity_adder_eur_mwh": 0.0,
+    "grid_charges": "none",
+    "grid_levies": false,
+    "grid_year": "2025",
     "gas_eur_mwh_gcv": 44.1,
     "co2_eur_t": 76.02,
     "o2_price_eur_t": 0.0
@@ -102,6 +105,7 @@
   "n_monte_carlo": 10000,
   "attribution": [
     "Day-ahead prices (DE-LU): Energy-Charts.info (Fraunhofer ISE), CC BY 4.0; source SMARD.de",
-    "Gas prices and HICP: Eurostat (nrg_pc_203, prc_hicp_aind), CC BY 4.0"
+    "Gas prices and HICP: Eurostat (nrg_pc_203, prc_hicp_aind), CC BY 4.0",
+    "Electricity price components (network costs, taxes/levies): Eurostat nrg_pc_205_c, CC BY 4.0"
   ]
 }
